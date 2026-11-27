@@ -757,8 +757,8 @@ fn process_game(
                     &pathfinding::player_cost,
                 );
                 for point in path.clone() {
-                    let screen_pos = state.screen_pos_from_world_pos(point);
-                    highlighted_tiles.push(screen_pos);
+                    // these are absolute (world) coordinates
+                    highlighted_tiles.push(point);
                 }
                 state.player_path = path;
             } else if mouse_inside_map && visible {
@@ -776,8 +776,8 @@ fn process_game(
                     &pathfinding::player_cost,
                 );
                 for point in path.clone() {
-                    let screen_pos = state.screen_pos_from_world_pos(point);
-                    highlighted_tiles.push(screen_pos);
+                    // these are absolute (world) coordinates
+                    highlighted_tiles.push(point);
                 }
                 state.player_path = path;
             } else {

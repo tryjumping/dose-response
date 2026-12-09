@@ -762,7 +762,26 @@ fn process_game(
                 }
                 state.player_path = path;
             } else if mouse_inside_map && visible {
-                let destination = state.mouse_world_position();
+                // During screen scrolling, the mouse position needs to take the
+                // scrolling offset (`state.offset_px`) into account. Calculate
+                // it in terms of files rather than pixels.
+                let mut tile_offset = Point::new(
+                    state.offset_px.x / settings.tile_size,
+                    state.offset_px.y / settings.tile_size,
+                );
+
+                // If the modulo is non-zero, that means the mouse position is
+                // already at the next tile. Without this, the tile will only be
+                // highlihted once the tile scrolled all the way past the mouse.
+                if state.offset_px.x % settings.tile_size > 0 {
+                    tile_offset.x += 1;
+                }
+                if state.offset_px.y % settings.tile_size > 0 {
+                    tile_offset.y += 1;
+                }
+
+                let destination = state.mouse_world_position() - tile_offset;
+
                 let check_irresistible = true;
                 let path = pathfinding::Path::find(
                     source,

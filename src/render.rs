@@ -282,7 +282,8 @@ pub fn render_game(
             g: player_color.g - darken,
             b: player_color.b - darken,
         };
-
+        // The position is in world coordinates. This handles screen scrolling properly.
+        let pos = screen_coords_from_world(pos);
         display.set_empty_color(pos, highlight_color);
     }
 }

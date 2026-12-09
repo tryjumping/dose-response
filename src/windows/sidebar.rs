@@ -544,9 +544,7 @@ pub fn process(
 
         // Highlight the target tile the player would walk to if clicked in the sidebar numpad:
         if let Some(offset) = highlighted_tile_offset_from_player_pos {
-            let screen_left_top_corner = state.screen_position_in_world - (state.map_size / 2);
-            let player_screen_pos = state.player.pos - screen_left_top_corner;
-            highlighted_tile = Some(player_screen_pos + offset);
+            highlighted_tile = Some(state.player.pos + offset);
         }
     }
 
